@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hope Connects - Krijg 3 offertes voor je verbouwing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0A0E27;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Animated particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00D9FF;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-100px) translateX(50px); }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0A0E27 0%, #1A1D3A 100%);
+            padding: 2rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFD700;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, #00D9FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: #A0A0A0;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0A0E27;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Form Section */
+        .form-section {
+            position: relative;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #0A0E27 0%, #1A1D3A 100%);
+        }
+
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #1A1D3A;
+            border-radius: 10px;
+            margin-bottom: 3rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00D9FF 0%, #FFD700 100%);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+        }
+
+        .question-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-card {
+            background: #1A1D3A;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option-card:hover {
+            border-color: #00D9FF;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 217, 255, 0.2);
+        }
+
+        .option-card:hover::before {
+            opacity: 1;
+        }
+
+        .option-card.selected {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.1);
+        }
+
+        .option-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .option-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #A0A0A0;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 1rem;
+            background: #1A1D3A;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            color: #FFFFFF;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #00D9FF;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00D9FF 0%, #0099CC 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 217, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #A0A0A0;
+            border: 2px solid #1A1D3A;
+        }
+
+        .btn-secondary:hover {
+            border-color: #00D9FF;
+            color: #FFFFFF;
+        }
+
+        /* Trust Section */
+        .trust-section {
+            padding: 6rem 2rem;
+            background: #1A1D3A;
+        }
+
+        .trust-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .trust-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .trust-subtitle {
+            font-size: 1.2rem;
+            color: #A0A0A0;
+            margin-bottom: 4rem;
+        }
+
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #0A0E27;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: #FFD700;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-size: 1rem;
+            color: #A0A0A0;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        /* How it works */
+        .how-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, #1A1D3A 0%, #0A0E27 100%);
+        }
+
+        .how-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .how-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .step {
+            position: relative;
+        }
+
+        .step-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00D9FF 0%, #FFD700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .step-description {
+            color: #A0A0A0;
+            line-height: 1.6;
+        }
+
+        /* Budget Slider */
+        .slider-container {
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            padding: 2rem;
+        }
+
+        .budget-display {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        #budgetValue {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD700 0%, #00D9FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255, 215, 0, 0.3);
+        }
+
+        .budget-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, #1A1D3A 0%, #00D9FF 50%, #FFD700 100%);
+            outline: none;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .budget-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .budget-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 1);
+        }
+
+        .budget-slider::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            cursor: pointer;
+            border-radius: 50%;
+            border: none;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .budget-slider::-moz-range-thumb:hover {
+            transform: scale(1.2);
+            box-shadow: 0 0 40px rgba(255, 215, 0, 1);
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #A0A0A0;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        .slider-labels span {
+            text-align: center;
+            flex: 1;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, #0A0E27 0%, #1A1D3A 100%);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #FFD700 0%, #00D9FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="logo">HOPE CONNECTS</div>
+            <h1>Verbouwing? Krijg 3 offertes. Geen gedoe.</h1>
+            <p>Binnen 24 uur gematcht met betrouwbare bouwbedrijven in Brugge. Gratis. Vrijblijvend.</p>
+            <a href="#form" class="cta-button">Start nu →</a>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section class="form-section" id="form">
+        <div class="form-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress" style="width: 0%"></div>
+            </div>
+
+            <form id="leadForm">
+                <!-- Step 1: Type verbouwing -->
+                <div class="form-step active" data-step="1">
+                    <h2 class="question-title">Wat wil je verbouwen?</h2>
+                    <div class="options-grid">
+                        <div class="option-card" data-value="keuken">
+                            <div class="option-icon">🏠</div>
+                            <div class="option-label">Keuken</div>
+                        </div>
+                        <div class="option-card" data-value="badkamer">
+                            <div class="option-icon">🚿</div>
+                            <div class="option-label">Badkamer</div>
+                        </div>
+                        <div class="option-card" data-value="aanbouw">
+                            <div class="option-icon">🏗️</div>
+                            <div class="option-label">Aanbouw</div>
+                        </div>
+                        <div class="option-card" data-value="renovatie">
+                            <div class="option-icon">🔨</div>
+                            <div class="option-label">Totale renovatie</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="project_type" name="project_type" required>
+                </div>
+
+                <!-- Step 2: Budget -->
+                <div class="form-step" data-step="2">
+                    <h2 class="question-title">Wat is je budget?</h2>
+                    <div class="slider-container">
+                        <div class="budget-display">
+                            <span id="budgetValue">€25.000</span>
+                        </div>
+                        <input type="range" id="budgetSlider" min="0" max="4" step="1" value="2" class="budget-slider">
+                        <div class="slider-labels">
+                            <span>< €10K</span>
+                            <span>€10-25K</span>
+                            <span>€25-50K</span>
+                            <span>€50-75K</span>
+                            <span>€75K+</span>
+                        </div>
+                    </div>
+                    <input type="hidden" id="budget" name="budget" required>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Terug</button>
+                        <button type="button" class="btn btn-primary" onclick="confirmBudget()">Volgende →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Timing -->
+                <div class="form-step" data-step="3">
+                    <h2 class="question-title">Wanneer wil je starten?</h2>
+                    <div class="options-grid">
+                        <div class="option-card" data-value="deze-maand">
+                            <div class="option-label">Deze maand</div>
+                        </div>
+                        <div class="option-card" data-value="1-3-maanden">
+                            <div class="option-label">1-3 maanden</div>
+                        </div>
+                        <div class="option-card" data-value="3+-maanden">
+                            <div class="option-label">Over 3+ maanden</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="timing" name="timing" required>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Terug</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Contact info -->
+                <div class="form-step" data-step="4">
+                    <h2 class="question-title">Bijna klaar! Waar mogen we je offertes naartoe sturen?</h2>
+                    <div class="input-group">
+                        <label for="name">Naam</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="phone">Telefoonnummer</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="postcode">Postcode</label>
+                        <input type="text" id="postcode" name="postcode" required>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="prevStep()">← Terug</button>
+                        <button type="submit" class="btn btn-primary">Krijg mijn offertes →</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section">
+        <div class="trust-container">
+            <h2 class="trust-title">Al 247 mensen vonden hun bouwbedrijf via Hope Connects</h2>
+            <p class="trust-subtitle">Bekijk wat anderen zeggen</p>
+            <div class="testimonials">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Binnen 2 dagen 3 offertes. Keuze genoeg, geen gedoe."</p>
+                    <p class="testimonial-author">— Jan, Brugge</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Betrouwbaar, snel, gratis. Precies wat ik zocht."</p>
+                    <p class="testimonial-author">— Sara, Sint-Michiels</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Eerlijke prijzen, geen verrassingen. Top!"</p>
+                    <p class="testimonial-author">— Kevin, Assebroek</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="how-section">
+        <div class="how-container">
+            <h2 class="how-title">Hoe het werkt</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Vertel wat je zoekt</h3>
+                    <p class="step-description">Vul in 60 seconden je wensen in</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Wij matchen je</h3>
+                    <p class="step-description">Binnen 24u krijg je 3 offertes</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Kies de beste</h3>
+                    <p class="step-description">Vergelijk en beslis. Gratis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <h2>Klaar om te starten?</h2>
+        <a href="#form" class="cta-button">Ja, stuur me offertes →</a>
+    </section>
+
+    <script>
+        // Create animated particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Form logic
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        const budgetRanges = ['<10k', '10-25k', '25-50k', '50-75k', '75k+'];
+        const budgetLabels = ['€5.000', '€17.500', '€37.500', '€62.500', '€100.000+'];
+
+        // Budget slider
+        const budgetSlider = document.getElementById('budgetSlider');
+        const budgetValue = document.getElementById('budgetValue');
+
+        if (budgetSlider) {
+            budgetSlider.addEventListener('input', function() {
+                const index = parseInt(this.value);
+                budgetValue.textContent = budgetLabels[index];
+                
+                // Add pulse animation
+                budgetValue.style.animation = 'none';
+                setTimeout(() => {
+                    budgetValue.style.animation = 'pulse 0.3s ease';
+                }, 10);
+            });
+        }
+
+        function confirmBudget() {
+            const index = parseInt(budgetSlider.value);
+            document.getElementById('budget').value = budgetRanges[index];
+            nextStep();
+        }
+
+        // Handle option card clicks
+        document.querySelectorAll('.option-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const step = this.closest('.form-step');
+                const cards = step.querySelectorAll('.option-card');
+                cards.forEach(c => c.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                const hiddenInput = step.querySelector('input[type="hidden"]');
+                hiddenInput.value = this.dataset.value;
+                
+                setTimeout(() => nextStep(), 300);
+            });
+        });
+
+        function nextStep() {
+            if (currentStep < totalSteps) {
+                document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep++;
+                document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                document.querySelector(`[data-step="${currentStep}"]`).classList.remove('active');
+                currentStep--;
+                document.querySelector(`[data-step="${currentStep}"]`).classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        // Form submission
+        document.getElementById('leadForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                project_type: document.getElementById('project_type').value,
+                budget: document.getElementById('budget').value,
+                timing: document.getElementById('timing').value,
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                postcode: document.getElementById('postcode').value,
+                timestamp: new Date().toISOString()
+            };
+
+            // Calculate lead score
+            let score = 0;
+            if (formData.budget === '75k+') score += 5;
+            else if (formData.budget === '50-75k') score += 5;
+            else if (formData.budget === '25-50k') score += 4;
+            else if (formData.budget === '10-25k') score += 3;
+            else score += 1;
+
+            if (formData.timing === 'deze-maand') score += 2;
+            else if (formData.timing === '1-3-maanden') score += 1;
+
+            formData.score = Math.min(score, 5); // Max 5 stars
+
+            console.log('Lead submitted:', formData);
+            
+            // Here you would send to your backend/Airtable
+            alert('Bedankt! We sturen je binnen 24 uur 3 offertes. Check je email.');
+            
+            // Reset form
+            this.reset();
+            currentStep = 1;
+            document.querySelectorAll('.form-step').forEach(step => step.classList.remove('active'));
+            document.querySelector('[data-step="1"]').classList.add('active');
+            updateProgress();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+</body>
+</html>
